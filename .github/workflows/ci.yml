@@ -1,0 +1,32 @@
+name: CI Pipeline - Asteroids Game
+
+on:
+  push:
+    branches: [ "main", "ci-pipeline" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          ls -la
+          test -f index.html
+          test -f game.js
+          test -f README.md
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check game.js
+          echo "game.js syntax validated"
+
+      - name: Check git status and log
+        run: |
+          git status
+          git log -n 3 --oneline
